@@ -1,6 +1,6 @@
 - name: Käyttäjät users.yml:n mukaan
   user:
-    name: "{{ item.name }} "
+    name: "{{ item.name }}"
     state: "{{ item.state | default('present') }}"
     groups: "{{ ['sudo'] if item.sudo | default(false) else [] }}"
     append: true

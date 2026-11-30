@@ -1,8 +1,8 @@
 users:
-  - name: matti
+  - name: oskari
     state: present
     sudo: true
-  - name: liisa
+  - name: pekka
     state: present
-  - name: eero
+  - name: laura
     state: absent      

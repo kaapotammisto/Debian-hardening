@@ -1,0 +1,10 @@
+- name: Käyttäjät users.yml:n mukaan
+  user:
+    name: "{{ item.name }} "
+    state: "{{ item.state | default('present') }}"
+    groups: "{{ ['sudo'] if item.sudo | default(false) else [] }}"
+    append: true
+    shell: /bin/bash
+    generate_ssh_key: "{{ item.state | default('present') == 'present' }}"
+    remove: "{{ item.state | default('present') == 'absent' }}"
+  loop: "{{ users }}"

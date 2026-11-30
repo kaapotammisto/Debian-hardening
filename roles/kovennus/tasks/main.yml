@@ -1,0 +1,47 @@
+- name: Paketit
+  apt:
+    name:
+      - openssh-server
+      - ufw
+      - fail2ban
+      - unattended-upgrades
+    state: present
+    update_cache: true
+
+- name: Palomuuri sallii SSH:n
+  community.general.ufw:
+    rule: allow
+    port: "22"
+    proto: tcp
+
+- name: Palomuuri päälle, muu liikenne estetty
+  community.general.ufw:
+    state: enabled
+    policy: deny
+    direction: incoming
+
+- name: Root ei saa kirjautua SSH:lla
+  copy:
+    dest: /etc/ssh/sshd_config.d/kovennus.conf
+    content: |
+      PermitRootLogin no
+    owner: root
+    group: root
+    mode: "0644"
+  notify: reload ssh
+
+- name: Automaattiset päivitykset päälle
+  copy:
+    dest: /etc/apt/apt.conf.d/20auto-upgrades
+    content: |
+      APT::Periodic::Update-Package-Lists "1";
+      APT::Periodic::Unattended-Upgrade "1";
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Fail2ban käynnissä
+  systemd:
+    name: fail2ban
+    state: started
+    enabled: true

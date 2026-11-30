@@ -1,0 +1,8 @@
+users:
+  - name: matti
+    state: present
+    sudo: true
+  - name: liisa
+    state: present
+  - name: eero
+    state: absent      

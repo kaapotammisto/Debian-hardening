@@ -1,4 +1,4 @@
 - name: reload ssh
-  systemd:
+  systemd: 
     name: ssh
     state: reloaded

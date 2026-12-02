@@ -3,7 +3,7 @@
 Automatisoi Debian-palvelimen käyttäjähallinnan ja perustietoturvan kovennuksen yhdellä idempotentilla Ansible-ajolla.
 
 Lopputulos
- - Ensimmäisellä ajolla Ansible loi käyttäjät laura (sudo oikeuksilla), pekan ja oskarin tilat olivat jo absentissa joten heille ei tarvinnut tehdä mitään. Kovennusroolissa paketit, root kirjautumisn esto, ja automaattiset päivitykset muuttuivat, handler latasi SSH:n asetukset uudelleen.
+ - Ensimmäisellä ajolla Ansible loi käyttäjät oskari (sudo oikeuksilla), pekan ja lauran tilat olivat jo absentissa joten heille ei tarvinnut tehdä mitään. Kovennusroolissa paketit, root kirjautumisn esto, ja automaattiset päivitykset muuttuivat, handler latasi SSH:n asetukset uudelleen.
 <img width="1002" height="527" alt="Screenshot 2026-11-30 at 20 04 13" src="https://github.com/user-attachments/assets/f5395b8f-a479-4c8f-b5f6-94c14ecfa66f" />
 
 - Toisella ajolla mikään ei muuttunut koska kone oli jo halutussa tilassa mikä osoittaa idempotenssin. Varoitus valmiista SSH-avaimista voi jättää huomioimatta, sillä moduuli ei ylikirjoita jo tehtyä avainta, ja handleria ei ajettu koska mikään ei muuttunut.
